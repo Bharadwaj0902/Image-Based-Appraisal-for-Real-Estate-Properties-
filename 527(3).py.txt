@@ -40,18 +40,17 @@ def locationspot(request):
 form = GetLocationForm(request.POST)
 if form.is_valid():
 address = form.cleaned_data.get('locaddress')
-"""locationt = geolocator.geocode(addr)
-lati = locationt.latitude
-loni = locationt.longitude
-gmaps = GoogleMaps(AIzaSyCthblLTE 47JWZjTjKjEfCxq0ofxBCU)
-lat, lng = gmaps.address_to_latlng(address)"""
-api_key="AIzaSyCthblLTE 47JWZjTjKjEfCxq0ofxBCU"
-api_response=requests.get('https://maps.googleapis.com/maps/api/geocode/json?
-address={0}&key={1}'.format(address, api_key))
-api_response_dict = api_response.json()
-if api_response_dict['status'] == 'OK':
-latitude=api_response_dict['results'][0]['geometry']['location']['la longitude =
-api_response_dict['results'][0]['geometry']['location']['lng']
+from django.conf import settings
+from locations import geocode_point
+api_response = requests.get(
+    "https://maps.googleapis.com/maps/api/geocode/json",
+    params={"address": address, "key": settings.GEOCODING_API_KEY},
+    timeout=5,
+)
+api_response.raise_for_status()
+point = geocode_point(api_response.json())
+if point is not None:
+latitude, longitude = point
 return redirect('sellers:locationfound',lati=latitude,loni=longitude,
 address=address.replace(" ",""))
 
@@ -96,23 +95,11 @@ return render(request,
 'seller/viewproprtydetails.html',{'form':form,'propdet':propdet})
 def aboutproploc(request,pk):
 locet = LocationDetails.objects.filter(user=request.user,propid=pk)
-lt=0.0
-lg=0.0
-cnt = 0
-for lo in locet:
-lt = lt+lo.lati
-lg = lg+lo.longi
-cnt = cnt+1
-if cnt != 0:
-latt=lt/cnt
-lonn=lg/cnt
-else:
-latt=0.0
-long=0.0
+from locations import map_context
+coordinates = map_context(locet)
 data={}
 data['prop_list'] = locet
-data['latt'] = latt
-data['lonn'] = lonn
+data.update(coordinates)
 return render(request, 'seller/viewproprtyloc.html',data)
 @login_required(login_url='/login/')
 

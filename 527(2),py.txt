@@ -53,19 +53,8 @@ agentdet=Profile.objects.none()
 else:
 agentdet=get_object_or_404(Profile,pk=propdet.agents)
 locdet=LocationDetails.objects.filter(propid_id=pk)
-lt=0.0
-lg=0.0
-cnt = 0
-for lo in locdet:
-lt = lt+lo.lati
-lg = lg+lo.longi
-cnt = cnt+1
-if cnt != 0:
-latt=lt/cnt
-lonn=lg/cnt
-else:
-latt=0.0
-long=0.0
+from locations import map_context
+coordinates = map_context(locdet)
 form=PropertyRequestsForm(request.POST or None)
 if form.is_valid():
 prop=form.save(commit=False)
@@ -77,8 +66,7 @@ data={}
 data['prop_list'] = propdet
 data['agent_det'] = agentdet
 data['loc_det'] = locdet
-data['latt'] = latt
-data['lonn'] = lonn
+data.update(coordinates)
 data['form'] = form
 return render(request, 'buyer/viewproprtydetails.html',data)
 
