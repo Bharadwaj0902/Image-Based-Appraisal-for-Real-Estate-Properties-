@@ -7,6 +7,12 @@ This repository preserves the property management portion of a Django project. T
 **Project scope**  
 The original Django settings, models, forms, templates, image dataset and valuation model are absent. The tests cover selected view logic and coordinate processing. They do not measure appraisal accuracy or run a complete Django site.
 
+## Demo preview
+
+![Illustrated appraisal project: buyer, seller, and agent workflows and a synthetic map-center example](./preview.svg)
+
+This illustration shows the archived property workflows and standalone map helper, not a live appraisal or model result.
+
 ## Explore the code
 
 | File | Responsibility |
