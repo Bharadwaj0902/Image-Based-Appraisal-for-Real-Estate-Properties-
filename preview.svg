@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="490" viewBox="0 0 800 490" role="img" aria-labelledby="title desc"><title id="title">Real-estate appraisal repository: available workflows</title><desc id="desc">The archive contains buyer, seller, and agent views. A standalone coordinate helper computes a center of 17.0, 81.5 from the two sample landmarks. No valuation model is included.</desc><rect width="800" height="490" rx="26" fill="#0b1725"/><rect x="1" y="1" width="798" height="488" rx="25" fill="none" stroke="#34516a"/><g font-family="system-ui,sans-serif"><text x="46" y="51" fill="#79e1c2" font-size="16" font-weight="700" letter-spacing="2">DJANGO PROJECT ARCHIVE</text><text x="44" y="101" fill="#f2f7fa" font-size="44" font-weight="750">Real-estate appraisal</text><text x="46" y="133" fill="#b7c8d7" font-size="19">Property workflows and a runnable map-center example</text></g><g font-family="system-ui,sans-serif"><rect x="46" y="161" width="346" height="271" rx="14" fill="#101f2e" stroke="#34516a"/><rect x="408" y="161" width="346" height="271" rx="14" fill="#101f2e" stroke="#34516a"/>
+<text x="70" y="197" fill="#79e1c2" font-size="16" font-weight="700" letter-spacing="1.1">ARCHIVED DJANGO VIEWS</text>
+<g fill="#f2f7fa" font-size="21" font-weight="700"><text x="70" y="237">Buyer</text><text x="70" y="306">Seller</text><text x="70" y="375">Agent</text></g>
+<g fill="#b7c8d7" font-size="17"><text x="70" y="260">Browse listings and requests</text><text x="70" y="329">Manage listings and markers</text><text x="70" y="398">Handle property requests</text></g>
+<text x="432" y="197" fill="#79e1c2" font-size="16" font-weight="700" letter-spacing="1.1">RUNNABLE PYTHON HELPER</text>
+<text x="432" y="232" fill="#f2f7fa" font-size="21" font-weight="700">Center two sample landmarks</text>
+<rect x="432" y="251" width="298" height="129" rx="8" fill="#142639"/>
+<path d="M506 265V366 M581 265V366 M656 265V366 M446 283H716 M446 315H716 M446 347H716" stroke="#2b465f"/>
+<path d="M520 350 642 280" stroke="#aacfff" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="520" cy="350" r="6" fill="#aacfff"/><circle cx="642" cy="280" r="6" fill="#aacfff"/><circle cx="581" cy="315" r="9" fill="#79e1c2" stroke="#0b1725" stroke-width="2"/>
+<text x="432" y="407" fill="#b7c8d7" font-size="17">Center: 17.0° N, 81.5° E</text>
+<text x="46" y="461" fill="#b7c8d7" font-size="16">Illustration · Synthetic coordinates · No valuation model in this repository</text></g></svg>
