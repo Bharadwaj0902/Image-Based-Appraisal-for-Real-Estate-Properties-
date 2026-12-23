@@ -1,9 +1,4 @@
-"""Run selected straight-line view bodies from the three archived Django excerpts.
 
-The archived files lost their indentation. Read individual functions with no
-nested blocks and indent their bodies once. Never import the full text files,
-execute their top-level code or call external mapping services.
-"""
 import re
 import unittest
 from pathlib import Path
